@@ -16,12 +16,12 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: JDK 17
     strategy:
       fail-fast: false
       matrix:
         include:
-          - userName: q215613905
+          - userName: wowa68
             repoName: TVBoxOS
             branchName: main
     steps:
@@ -148,7 +148,7 @@ jobs:
           echo "commit=" >> $GITHUB_ENV
   clean:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: JDK 17
     steps:
       - name: Delete older workflow runs and artifacts
         uses: Mattraks/delete-workflow-runs@main
