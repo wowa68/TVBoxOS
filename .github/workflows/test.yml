@@ -13,6 +13,11 @@ on:
         description: '构建后不提交发布新版'
         required: false
         type: boolean
+    - uses: actions/setup-java@v4
+  if: ${{ env.commit }}
+  with:
+    distribution: temurin
+    java-version: '17'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - userName: q215613905
+          - userName: wowa68
             repoName: TVBoxOS
             branchName: main
     steps:
